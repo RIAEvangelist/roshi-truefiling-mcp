@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CLI &amp; Multi-AI Hosts — Roshi's TrueFiling MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" />Roshi's TrueFiling MCP</a>
+  <nav class="links">
+    <a href="index.html">Overview</a>
+    <a href="filing.html">Filing &amp; eService</a>
+    <a href="monitoring.html">ROA, Clerk Monitor &amp; OCR</a>
+    <a href="tools.html">MCP Tools</a>
+    <a class="active" href="cli.html">CLI &amp; Hosts</a>
+    <a href="security.html">Vault &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h2>First-Class Hermes, OpenClaw, Local &amp; Desktop AI Hosts</h2>
+    <p>Works with zero vendor lock-in across <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>goose</strong>, <strong>Cline</strong>, <strong>Continue</strong>, <strong>VS Code</strong>, <strong>Antigravity</strong>, <strong>Claude Code</strong>, <strong>OpenAI Codex</strong>, and custom scripts via stdio MCP, CLI, or localhost REST API (<code>https://roshi.truefiling.local/api/v1/*</code>).</p>
+    <pre># Windows PowerShell
+.\setup.ps1
+.\truefiling-tool.ps1 doctor
+.\truefiling-tool.ps1 connect --account ca-appeals --portal california
+.\truefiling-tool.ps1 sync --download-docs
+.\truefiling-tool.ps1 open-dashboard</pre>
+    <pre># macOS / Linux
+./setup.sh
+roshi-truefiling-cli doctor
+roshi-truefiling-cli sync --download-docs
+roshi-truefiling-cli hosting enable-intranet</pre>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
+</footer>
+</body>
+</html>

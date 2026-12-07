@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Credential Vault, TWiN Storage &amp; Safety — Roshi's TrueFiling MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" />Roshi's TrueFiling MCP</a>
+  <nav class="links">
+    <a href="index.html">Overview</a>
+    <a href="filing.html">Filing &amp; eService</a>
+    <a href="monitoring.html">ROA, Clerk Monitor &amp; OCR</a>
+    <a href="tools.html">MCP Tools</a>
+    <a href="cli.html">CLI &amp; Hosts</a>
+    <a class="active" href="security.html">Vault &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h2>Unified OS-Native Storage (TWiN / Roshi-MCP)</h2>
+    <p>Zero personal data, credentials, or state ever touches source repositories:</p>
+    <ul>
+      <li><strong>Windows:</strong> <code>%LOCALAPPDATA%\TWiN\Roshi-MCP\truefiling\</code> (<code>state/</code>, <code>vault/</code>, <code>exports/</code>, <code>logs/</code>)</li>
+      <li><strong>macOS:</strong> <code>~/Library/Application Support/TWiN/Roshi-MCP/truefiling/</code></li>
+      <li><strong>Linux:</strong> <code>${XDG_DATA_HOME:-~/.local/share}/TWiN/Roshi-MCP/truefiling/</code></li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>Encryption, Turnstile Respect &amp; CLI-Lockable Policy</h2>
+    <ul>
+      <li>Credentials &amp; session cookies encrypted via Windows DPAPI or POSIX <code>0600</code> authenticated encryption.</li>
+      <li>Cloudflare Turnstile is strictly respected via interactive live browser sign-in &amp; human review — never bypassed.</li>
+      <li>Lock policy via CLI: <code>roshi-truefiling-cli policy draft-only-on &amp;&amp; roshi-truefiling-cli policy lock</code>.</li>
+      <li>Local-only by default (<code>127.0.0.1</code> behind <code>https://roshi.truefiling.local/</code>); opt-in Intranet LAN requires Bearer token authentication.</li>
+    </ul>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
+</footer>
+</body>
+</html>

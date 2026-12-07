@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ROA, Clerk Monitor &amp; Local OCR — Roshi's TrueFiling MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" />Roshi's TrueFiling MCP</a>
+  <nav class="links">
+    <a href="index.html">Overview</a>
+    <a href="filing.html">Filing &amp; eService</a>
+    <a class="active" href="monitoring.html">ROA, Clerk Monitor &amp; OCR</a>
+    <a href="tools.html">MCP Tools</a>
+    <a href="cli.html">CLI &amp; Hosts</a>
+    <a href="security.html">Vault &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h2>Live Register of Actions &amp; SHA-256 Conformed Vault</h2>
+    <p><code>sync_docket(download_stamped_docs=True)</code> archives filings, returned bundles, append-only clerk status transitions, eService tracking, drafts, Connections, and SHA-256 file-stamped PDFs into SQLite FTS5. Use <code>get_register_of_actions(...)</code> to pull live court docket entries via <code>/api/registerofactions/...</code>.</p>
+  </div>
+  <div class="card">
+    <h2>Resource-Safe Court PDF-to-Markdown OCR &amp; Decisions Search</h2>
+    <p>Convert downloaded filings into auditable Markdown + <code>manifest.json</code> + page PNGs with bounded CPU affinity, ONNXRuntime thread/spin caps, and RAM headroom gates (<code>gentle</code>, <code>balanced</code> default, or <code>max</code>). Run 100% local calibrated Decisions search via <strong>Roshi Model Manager</strong> (<code>https://roshi.models.local/</code>), <code>llama.cpp</code>, <code>vLLM</code>, <code>Ollama</code>, or zero-model BM25 fallback.</p>
+  </div>
+  <div class="card">
+    <h2>Watch Rules &amp; Roshi Ecosystem Alerts</h2>
+    <p>Route urgent clerk rejections, returned bundles, and accepted file-stamped arrivals straight to <strong>Roshi's Agent Board</strong> (<code>https://roshi.board.local/</code>) and <strong>Roshi's Speech MCP</strong> (<code>https://roshi.speech.local/</code>).</p>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
+</footer>
+</body>
+</html>

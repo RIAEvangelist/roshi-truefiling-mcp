@@ -1,0 +1,10 @@
+﻿{
+  "name": "roshi-truefiling-mcp",
+  "plugins": [
+    {
+      "name": "roshi-truefiling-mcp",
+      "source": "./",
+      "description": "Roshi's TrueFiling MCP — Multi-portal ImageSoft TrueFiling 3.0 court eFiling, eService, Register of Actions, returned-bundle refiling, OCR & SHA-256 conformed-copy vault."
+    }
+  ]
+}

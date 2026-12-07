@@ -1,0 +1,19 @@
+{
+  "name": "roshi-truefiling-mcp",
+  "displayName": "Roshi's TrueFiling MCP",
+  "version": "0.1.0",
+  "description": "Multi-portal ImageSoft TrueFiling 3.0 (CA Appellate & Supreme Courts, MiFILE, GA, OH) court eFiling, eService, Register of Actions, returned-bundle refiling, clerk rejection monitoring, SHA-256 file-stamped vault, local PDF OCR, and calibrated Decisions search MCP server, CLI, and localhost studio dashboard.",
+  "author": {
+    "name": "RIAEvangelist (Roshi)",
+    "url": "https://github.com/RIAEvangelist"
+  },
+  "homepage": "https://riaevangelist.github.io/roshi-truefiling-mcp/",
+  "repository": "https://github.com/RIAEvangelist/roshi-truefiling-mcp",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Connect my TrueFiling account and sync my active filings, bundles, returned bundles, and file-stamped copies into my local vault",
+    "Check for any Returned or Rejected filing bundles and inspect the clerk comments and reassembly status",
+    "Look up a case and fetch its live Register of Actions and eService recipients",
+    "Prepare a TrueFiling bundle as a saved draft (zero fees charged) without submitting"
+  ]
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Roshi's TrueFiling MCP — Local Appellate &amp; Court eFiling MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" />Roshi's TrueFiling MCP</a>
+  <nav class="links">
+    <a class="active" href="index.html">Overview</a>
+    <a href="filing.html">Filing &amp; eService</a>
+    <a href="monitoring.html">ROA, Clerk Monitor &amp; OCR</a>
+    <a href="tools.html">MCP Tools</a>
+    <a href="cli.html">CLI &amp; Hosts</a>
+    <a href="security.html">Vault &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <img class="hero-banner" src="assets/roshi-truefiling-mcp-header.png" alt="Roshi's TrueFiling MCP Sanctuary Hero Banner" />
+  <div class="notice">
+    <strong>100% Local-First Software:</strong> Installed and run strictly on <strong>your own machine, device, or private server</strong> — never a cloud SaaS. Built as a first-class local MCP server, CLI, and studio PWA for <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>goose</strong>, <strong>Cline</strong>, <strong>VS Code</strong>, <strong>Antigravity</strong>, <strong>Claude Code</strong>, and <strong>OpenAI Codex</strong>.
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h3>Multi-Portal TrueFiling 3.0</h3>
+      <p>Supports <code>tf3.truefiling.com</code> (California Supreme Court &amp; 1st–6th Courts of Appeal, GA Probate, OH), <code>mifile.courts.michigan.gov</code> (MiFILE), and any custom TrueFiling 3.0 URL.</p>
+      <a href="filing.html">Explore Filing &amp; eService →</a>
+    </div>
+    <div class="card">
+      <h3>ROA, Clerk Returns &amp; Local OCR</h3>
+      <p>Sync live Register of Actions, clerk-returned bundles, SHA-256 file-stamped copies, resource-safe PDF-to-Markdown OCR, and local Decisions search.</p>
+      <a href="monitoring.html">Explore Monitoring &amp; OCR →</a>
+    </div>
+    <div class="card">
+      <h3>41 Tools · CLI · Studio PWA</h3>
+      <p>Full stdio MCP server, standalone <code>roshi-truefiling-cli</code>, and multi-column Court-Clerk Sanctuary Studio at <code>https://roshi.truefiling.local/</code>.</p>
+      <a href="tools.html">Browse Tool Catalog →</a>
+    </div>
+    <div class="card">
+      <h3>Draft-First &amp; CLI-Lockable Safety</h3>
+      <p>Every filing tool defaults to <code>mode="dry_run"</code>, respects Cloudflare Turnstile, encrypts sessions via DPAPI/0600, and supports CLI-locked <code>draft_only_mode</code>.</p>
+      <a href="security.html">Read Security Model →</a>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Quick Start (Hermes, Antigravity, Claude Code, Codex, OpenClaw)</h2>
+    <pre>{
+  "mcpServers": {
+    "roshi-truefiling-mcp": {
+      "command": "python",
+      "args": ["C:/path/to/roshi-truefiling-mcp/bootstrap_mcp.py"]
+    }
+  }
+}</pre>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> ·
+  <a href="https://pypi.org/project/roshi-truefiling-mcp/">PyPI</a> ·
+  <a href="https://registry.modelcontextprotocol.io/">Official MCP Registry</a> ·
+  <a href="https://glama.ai/mcp/servers/@RIAEvangelist/roshi-truefiling-mcp">Glama Directory</a> · MIT License
+</footer>
+</body>
+</html>

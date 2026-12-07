@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Filing Bundles, eService &amp; Returned Bundles — Roshi's TrueFiling MCP</title>
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topnav">
+  <a class="brand" href="index.html"><img src="assets/logo.png" alt="" />Roshi's TrueFiling MCP</a>
+  <nav class="links">
+    <a href="index.html">Overview</a>
+    <a class="active" href="filing.html">Filing &amp; eService</a>
+    <a href="monitoring.html">ROA, Clerk Monitor &amp; OCR</a>
+    <a href="tools.html">MCP Tools</a>
+    <a href="cli.html">CLI &amp; Hosts</a>
+    <a href="security.html">Vault &amp; Safety</a>
+    <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <div class="card">
+    <h2>Draft-First Filing Bundle Workflow</h2>
+    <p>Every filing tool (<code>create_filing_bundle</code>, <code>create_eservice_bundle</code>) validates local documents (SHA-256, extension check, 25 MB per-file and 50 MB combined bundle limits) and policy caps before touching TrueFiling.</p>
+    <table>
+      <thead><tr><th>Mode</th><th>Server Writes</th><th>Fees Charged</th><th>Use Case</th></tr></thead>
+      <tbody>
+        <tr><td><code>mode="dry_run"</code> (default)</td><td>None</td><td>$0</td><td>Validate local PDFs, SHA-256 hashes, and policy limits safely.</td></tr>
+        <tr><td><code>mode="save_draft", dry_run=False</code></td><td><code>POST /filing/incompletefiling</code></td><td>$0</td><td>Stage a complete TrueFiling draft + live fee estimate (<code>POST /filing/fees</code>) for human review.</td></tr>
+        <tr><td><code>mode="submit", dry_run=False, confirm_submit=True</code></td><td>Stages draft + opens Turnstile review URL</td><td>Only after human clicks Submit</td><td>Respects Cloudflare Turnstile and CLI-locked <code>draft_only_mode</code> / fee caps.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h2>Returned Bundles &amp; Clerk Corrections</h2>
+    <p>Query <code>list_returned_bundles(refresh_live=True)</code> (<code>GET /Bundle/GetReturnedBundlesForUser</code>) and <code>inspect_returned_bundle(returned_bundle_id)</code> (<code>GET /Bundle/GetReturnedBundleForAssembly/{id}</code>) to read exact appellate or trial clerk notes, grace periods, and replacement documents before reassembling.</p>
+  </div>
+</main>
+<footer>
+  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
+</footer>
+</body>
+</html>

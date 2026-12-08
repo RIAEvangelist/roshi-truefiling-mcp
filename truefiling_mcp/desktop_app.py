@@ -769,6 +769,7 @@ def open_dashboard_window(
     window_width: int = 1120,
     window_height: int = 840,
     wait_for_promote: bool = False,
+    url_path: str = "/",
 ) -> dict[str, Any]:
     """Ensure the dashboard daemon is running and open it as a native desktop app window.
 
@@ -777,7 +778,8 @@ def open_dashboard_window(
     Always returns the canonical `https://roshi.truefiling.local/` URL (never raw loopback URLs).
     """
     resolved_state = _resolve_state_dir(state_dir)
-    canonical_url = f"https://{canonical_hostname.strip().rstrip('/')}/"
+    norm_path = "/" + (url_path or "/").lstrip("/")
+    canonical_url = f"https://{canonical_hostname.strip().rstrip('/')}{norm_path}"
     daemon_running = bool(ensure_running_fn() if ensure_running_fn is not None else _default_ensure_running(port))
 
     viability = ensure_canonical_hostname_viable(local_hostname=canonical_hostname, port=port, timeout_seconds=2.5)
@@ -865,12 +867,7 @@ def open_dashboard_window(
             "warning": "No Chromium-based browser (Edge/Chrome/Brave) found for chromeless --app mode.",
         }
 
-    # Internal browser navigation URL: prefer canonical HTTPS when reachable, else silent loopback fallback
-    launch_url = (
-        canonical_url
-        if _canonical_https_reachable(canonical_hostname, "/api/v1/health")
-        else f"http://127.0.0.1:{int(port)}/"
-    )
+    launch_url = canonical_url
     profile_dir = resolved_state / "desktop_app_profile"
     profile_dir.mkdir(parents=True, exist_ok=True)
 

@@ -11,7 +11,7 @@ from typing import Any
 from . import CANONICAL_URL, DEFAULT_DASHBOARD_PORT, SERVICE_ID, SERVICE_NAME, __version__
 from .auth import AccountStore
 from .client import TrueFilingClient
-from .config import DEFAULT_PORTAL_CODE, TRUEFILING_PORTALS
+from .config import DEFAULT_HOST, DEFAULT_PORTAL_CODE, TRUEFILING_PORTALS
 from .converter import convert_pdf_to_markdown, download_and_convert_vault_documents, verify_vault_markdown
 from .dashboard import get_dashboard_singleton
 from .decisions import decisions_search_documents
@@ -20,7 +20,7 @@ from .hosting import default_state_dir as hosting_state_dir, handle_hosting_acti
 from .policy import PolicyStore
 from .process_identity import apply_current_process_identity
 from .roshi_ecosystem import ensure_canonical_hostname_ready
-from .setup_window import open_setup_window
+from .setup_window import ensure_account_setup_if_needed, open_setup_window
 from .vault import DocketVault
 from .watcher import WatchRuleStore, sync_and_evaluate_watches
 
@@ -95,6 +95,7 @@ def build_parser() -> argparse.ArgumentParser:
     c_host.add_argument("--no-auth", action="store_true")
 
     c_dash = sub.add_parser("dashboard", help="Run localhost studio dashboard in foreground")
+    c_dash.add_argument("--host", default=DEFAULT_HOST)
     c_dash.add_argument("--port", type=int, default=DEFAULT_DASHBOARD_PORT)
 
     sub.add_parser("open-dashboard", help=f"Open {CANONICAL_URL}/ desktop app")
@@ -218,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
         _out(handle_hosting_action(act, state_dir=hosting_state_dir(), require_auth=not args.no_auth))
         return 0
     if args.cmd == "dashboard":
-        dash = get_dashboard_singleton(port=args.port)
+        dash = get_dashboard_singleton(host=args.host, port=args.port)
         _out(dash.start())
         try:
             while dash.is_running:
@@ -239,10 +240,7 @@ def main(argv: list[str] | None = None) -> int:
         _out(ensure_canonical_hostname_ready(port=DEFAULT_DASHBOARD_PORT, auto_elevate=bool(args.elevate)))
         return 0
     if args.cmd == "ensure-setup":
-        if not store.list_accounts():
-            _out(open_setup_window())
-        else:
-            _out({"setup_needed": False, "accounts": len(store.list_accounts())})
+        _out(ensure_account_setup_if_needed(store))
         return 0
     return 0
 

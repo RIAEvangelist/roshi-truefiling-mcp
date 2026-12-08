@@ -4,7 +4,7 @@ Provides:
   - `find_app_mode_browser()`: locates Edge/Chrome/Brave for native chromeless `--app=` windows
   - `get_desktop_session_info()`: detects interactive desktop session on Windows/macOS/Linux
   - `open_setup_window(...)`: launches a clean, centered 1120x840 local setup dialog where the
-    user selects their TrueFiling state portal (eFileCA, eFileTX, eFileIL, etc.) and connects
+    user selects their TrueFiling 3.0 portal (tf3.truefiling.com, MiFILE, or custom URL) and connects
     via interactive browser sign-in (supporting Cloudflare Turnstile & live Chrome profiles) or local DPAPI vault
     without ever typing passwords into AI chat.
 """
@@ -89,12 +89,13 @@ def open_setup_window(
     res = open_dashboard_window(
         prefer_installed_app=False,
         port=port,
+        url_path="/setup",
     )
     return {
         "status": res.get("status", "ok"),
         "account": account,
         "portal": portal,
-        "canonical_url": f"{CANONICAL_URL}/",
+        "canonical_url": f"{CANONICAL_URL}/setup",
         "launcher": res,
     }
 

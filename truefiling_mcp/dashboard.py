@@ -1141,9 +1141,9 @@ _DASHBOARD_LOCK = threading.Lock()
 _DASHBOARD_SINGLETON: TrueFilingDashboardServer | None = None
 
 
-def get_dashboard_singleton(port: int = DEFAULT_DASHBOARD_PORT) -> TrueFilingDashboardServer:
+def get_dashboard_singleton(host: str = DEFAULT_HOST, port: int = DEFAULT_DASHBOARD_PORT) -> TrueFilingDashboardServer:
     global _DASHBOARD_SINGLETON
     with _DASHBOARD_LOCK:
         if _DASHBOARD_SINGLETON is None:
-            _DASHBOARD_SINGLETON = TrueFilingDashboardServer(port=port)
+            _DASHBOARD_SINGLETON = TrueFilingDashboardServer(host=host, port=port)
         return _DASHBOARD_SINGLETON

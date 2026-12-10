@@ -15,6 +15,7 @@ Implements the global Roshi Live-Browser Standard (`roshi-google-web-signin`):
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import ctypes
 import json
@@ -630,27 +631,83 @@ def clear_agent_tab_indicator(page: Any) -> None:
 
 
 class PersistentTrueFilingBridge:
-    """Holds ONE keep-alive CDP connection inside the local daemon so Chrome prompts only once."""
+    """Holds a short-lived keep-alive CDP connection with continuous pipe pumping and idle auto-detach."""
 
     def __init__(self) -> None:
-        self._jobs: queue.Queue[tuple[Callable[[Any], Any], threading.Event, dict[str, Any]]] = queue.Queue()
+        self._jobs: queue.Queue[tuple[Callable[[Any], Any] | None, threading.Event, dict[str, Any]]] = queue.Queue()
         self._thread: threading.Thread | None = None
         self._lock = threading.Lock()
         self._pw: Any = None
         self._browser: Any = None
         self._browser_id: str = ""
         self._ws_url: str = ""
+        self._last_used_at: float = 0.0
+        self._idle_detach_sec: float = float(os.environ.get("ROSHI_CDP_IDLE_DETACH_SEC", "20"))
 
     def _ensure_worker(self) -> None:
         with self._lock:
             if self._thread and self._thread.is_alive():
                 return
-            self._thread = threading.Thread(target=self._run_loop, name="roshi-tyler-cdp-bridge", daemon=True)
+            self._thread = threading.Thread(target=self._run_loop, name="roshi-truefiling-cdp-bridge", daemon=True)
             self._thread.start()
+
+    def _start_playwright_clean(self) -> Any:
+        from playwright.sync_api import sync_playwright
+
+        saved: dict[str, str] = {}
+        for var in ("HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "http_proxy", "https_proxy", "all_proxy"):
+            if var in os.environ:
+                saved[var] = os.environ.pop(var)
+        try:
+            return sync_playwright().start()
+        finally:
+            os.environ.update(saved)
+
+    def _pump_playwright(self) -> None:
+        if self._pw is None:
+            return
+        sync_fn = getattr(self._pw, "_sync", None)
+        if callable(sync_fn):
+            try:
+                sync_fn(asyncio.sleep(0.05))
+                return
+            except Exception:
+                pass
+        time.sleep(0.05)
+
+    def _teardown_cdp(self) -> None:
+        if self._browser is not None:
+            try:
+                self._browser.close()
+            except Exception:
+                pass
+            self._browser = None
+            self._browser_id = ""
+            self._ws_url = ""
+        if self._pw is not None:
+            try:
+                self._pw.stop()
+            except Exception:
+                pass
+            self._pw = None
 
     def _run_loop(self) -> None:
         while True:
-            fn, done, box = self._jobs.get()
+            if self._browser is not None:
+                try:
+                    fn, done, box = self._jobs.get(timeout=0.05)
+                except queue.Empty:
+                    if self._idle_detach_sec > 0 and (time.time() - (self._last_used_at or time.time())) >= self._idle_detach_sec:
+                        self._teardown_cdp()
+                    else:
+                        self._pump_playwright()
+                    continue
+            else:
+                fn, done, box = self._jobs.get()
+            if fn is None:
+                self._teardown_cdp()
+                done.set()
+                return
             try:
                 box["result"] = fn(self)
                 box["ok"] = True
@@ -658,6 +715,8 @@ class PersistentTrueFilingBridge:
                 box["error"] = exc
                 box["ok"] = False
             finally:
+                if self._browser is not None:
+                    self._last_used_at = time.time()
                 done.set()
 
     def _get_cdp_browser(
@@ -701,7 +760,7 @@ class PersistentTrueFilingBridge:
             )
 
         if self._pw is None:
-            self._pw = sync_playwright().start()
+            self._pw = self._start_playwright_clean()
 
         bring_browser_window_to_front(browser_id)
         try:

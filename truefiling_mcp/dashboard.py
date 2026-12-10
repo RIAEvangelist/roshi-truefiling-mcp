@@ -883,7 +883,12 @@ class TrueFilingDashboardServer:
                 local_hostname=_LAN_CANON_HOST,
                 get_state_fn=_lan_state,
             )
-            srv = ThreadingHTTPServer((bind_host, self.port), handler_cls)
+            from .lan_share import bind_http_server_with_fallback
+
+            srv, actual_port, _fell_back = bind_http_server_with_fallback(
+                ThreadingHTTPServer, bind_host, self.port, handler_cls
+            )
+            self.port = actual_port
             srv.daemon_threads = True
             self._server = srv
             self._thread = threading.Thread(target=srv.serve_forever, name="roshi-truefiling-dashboard", daemon=True)

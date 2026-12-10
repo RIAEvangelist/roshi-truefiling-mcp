@@ -863,6 +863,26 @@ class TrueFilingDashboardServer:
                 return self.status()
             bind_host = self._effective_bind_host()
             handler_cls = self._make_handler()
+            from .hosting import LOCAL_HOSTNAME as _LAN_CANON_HOST, load_hosting_config
+            from .lan_share import wrap_handler_with_lan_share
+
+            def _lan_state(_h: Any) -> dict[str, Any]:
+                sdir = hosting_state_dir()
+                hc = load_hosting_config(sdir)
+                tok = str(get_effective_bearer_token(state_dir=sdir) or hc.get("bearer_token") or "").strip()
+                return {
+                    "intranet_enabled": str(hc.get("mode") or "local_only") == "intranet" or bind_host in ("0.0.0.0", "::"),
+                    "require_auth": bool(hc.get("require_auth", True)),
+                    "bearer_token": tok,
+                    "port": int(self.port),
+                }
+
+            handler_cls = wrap_handler_with_lan_share(
+                handler_cls,
+                service_name="Roshi's TrueFiling",
+                local_hostname=_LAN_CANON_HOST,
+                get_state_fn=_lan_state,
+            )
             srv = ThreadingHTTPServer((bind_host, self.port), handler_cls)
             srv.daemon_threads = True
             self._server = srv

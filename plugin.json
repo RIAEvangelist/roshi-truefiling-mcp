@@ -1,7 +1,7 @@
 {
   "name": "roshi-truefiling-mcp",
   "displayName": "Roshi's TrueFiling MCP",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Multi-portal ImageSoft TrueFiling 3.0 (CA Appellate & Supreme Courts, MiFILE, GA, OH) court eFiling, eService, Register of Actions, returned-bundle refiling, clerk rejection monitoring, SHA-256 file-stamped vault, local PDF OCR, and calibrated Decisions search MCP server, CLI, and localhost studio dashboard.",
   "author": {
     "name": "RIAEvangelist (Roshi)",

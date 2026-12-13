@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.RIAEvangelist/roshi-truefiling-mcp",
   "title": "Roshi's TrueFiling MCP",
-  "description": "Multi-portal ImageSoft TrueFiling 3.0 eFiling, Register of Actions, clerk monitor, OCR & conformed vault MCP.",
+  "description": "Multi-portal ImageSoft TrueFiling 3.0 & MiFILE eFiling, Register of Actions, OCR & conformed vault.",
   "version": "0.1.1",
   "websiteUrl": "https://riaevangelist.github.io/roshi-truefiling-mcp/",
   "repository": {

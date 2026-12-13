@@ -520,7 +520,11 @@ class AccountStore:
     ) -> dict[str, Any] | None:
         """Fast silent cookie capture (or guided interactive sign-in) via TWiN's Bridge when available."""
         try:
-            from .twin_bridge_client import TwinBridgeClient, ensure_twin_bridge_session
+            from .twin_bridge_client import (
+                TwinBridgeClient,
+                TwinBridgeInstalledButUnavailableError,
+                ensure_twin_bridge_session,
+            )
         except Exception:
             return None
 
@@ -530,6 +534,7 @@ class AccountStore:
             account_hint=prof.email or prof.alias,
             mcp_id="roshi-truefiling-mcp",
             wake_if_closed=True,
+            raise_if_installed=True,
         )
         if not sess:
             return None
@@ -593,6 +598,8 @@ class AccountStore:
                             }
                 time.sleep(1.5)
             page.clear_indicator()
+        except TwinBridgeInstalledButUnavailableError:
+            raise
         except Exception:
             return None
         return {"authenticated": False, "method": "twin_bridge_timeout", "error": "Timed out waiting for TrueFiling login."}

@@ -34,12 +34,12 @@
     </table>
   </div>
   <div class="card">
-    <h2>Returned Bundles &amp; Clerk Corrections</h2>
-    <p>Query <code>list_returned_bundles(refresh_live=True)</code> (<code>GET /Bundle/GetReturnedBundlesForUser</code>) and <code>inspect_returned_bundle(returned_bundle_id)</code> (<code>GET /Bundle/GetReturnedBundleForAssembly/{id}</code>) to read exact appellate or trial clerk notes, grace periods, and replacement documents before reassembling.</p>
+    <h2>Returned Bundles, Silent Refresh &amp; Fee Guardrails</h2>
+    <p>Query <code>list_returned_bundles(refresh_live=True)</code> (<code>GET /Bundle/GetReturnedBundlesForUser</code>) and <code>inspect_returned_bundle(returned_bundle_id)</code> (<code>GET /Bundle/GetReturnedBundleForAssembly/{id}</code>) to read exact appellate or trial clerk notes, grace periods, and replacement documents before reassembling. Sessions refresh silently via <strong>TWiN's Bridge</strong> (or non-freezing live browser sign-in), while <code>estimate_filing_fees</code>, <code>max_bundle_fee_usd</code>, and CLI-locked <code>draft_only_mode</code> enforce strict fee guardrails.</p>
   </div>
 </main>
 <footer>
-  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
+  v0.1.0 · <code>https://roshi.truefiling.local/</code> · <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
 </footer>
 </body>
 </html>

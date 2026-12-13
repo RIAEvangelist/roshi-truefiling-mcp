@@ -31,17 +31,18 @@
     </ul>
   </div>
   <div class="card">
-    <h2>Encryption, Turnstile Respect &amp; CLI-Lockable Policy</h2>
+    <h2>TWiN's Bridge Auth, Turnstile Respect &amp; CLI-Lockable Policy</h2>
     <ul>
-      <li>Credentials &amp; session cookies encrypted via Windows DPAPI or POSIX <code>0600</code> authenticated encryption.</li>
-      <li>Cloudflare Turnstile is strictly respected via interactive live browser sign-in &amp; human review — never bypassed.</li>
-      <li>Lock policy via CLI: <code>roshi-truefiling-cli policy draft-only-on &amp;&amp; roshi-truefiling-cli policy lock</code>.</li>
-      <li>Local-only by default (<code>127.0.0.1</code> behind <code>https://roshi.truefiling.local/</code>); opt-in Intranet LAN requires Bearer token authentication.</li>
+      <li><strong>TWiN's Bridge Zero-Prompt Priority:</strong> Silently hydrates TrueFiling 3.0 cookies from your signed-in browser across multi-profile routing with a <strong>20s cold-wake</strong> and <strong>SSE health check</strong>. When TWiN's Bridge is installed, silent fallback to Chrome CDP prompts is strictly blocked.</li>
+      <li><strong>Non-Freezing Interactive Sign-In:</strong> When interactive Cloudflare Turnstile verification is required, Playwright sync-loop pumping and idle CDP auto-detach prevent Chrome freezes during login.</li>
+      <li><strong>OS-Encrypted Vault:</strong> Credentials &amp; session cookies are encrypted via Windows DPAPI or POSIX <code>0600</code> authenticated encryption.</li>
+      <li><strong>CLI-Lockable Policy &amp; Fee Caps:</strong> Lock policy via CLI: <code>roshi-truefiling-cli policy draft-only-on &amp;&amp; roshi-truefiling-cli policy lock</code> to prevent unauthorized submissions or fee-cap changes.</li>
+      <li><strong>Local-Only Default &amp; Rule 16 Intranet Sharing:</strong> Served canonically at <code>https://roshi.truefiling.local/</code> (<code>local_only</code> by default). Opt-in Intranet LAN sharing enforces Bearer auth + HttpOnly cookie pairing with a <strong>100% offline QR code</strong>, port-free single-label mDNS (<code>&lt;machine&gt;-roshi-truefiling.local</code>) with mDNS/IP toggle, LAN <code>/trust</code> CA bootstrap, unknown-host <code>404</code>, and open-port fallback.</li>
     </ul>
   </div>
 </main>
 <footer>
-  <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
+  v0.1.0 · <code>https://roshi.truefiling.local/</code> · <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> · Local-first MIT software
 </footer>
 </body>
 </html>

@@ -23,12 +23,12 @@
 <main>
   <img class="hero-banner" src="assets/roshi-truefiling-mcp-header.png" alt="Roshi's TrueFiling MCP Sanctuary Hero Banner" />
   <div class="notice">
-    <strong>100% Local-First Software:</strong> Installed and run strictly on <strong>your own machine, device, or private server</strong> — never a cloud SaaS. Built as a first-class local MCP server, CLI, and studio PWA for <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>goose</strong>, <strong>Cline</strong>, <strong>VS Code</strong>, <strong>Antigravity</strong>, <strong>Claude Code</strong>, and <strong>OpenAI Codex</strong>.
+    <strong>100% Local-First Software (v0.1.0):</strong> Installed and run strictly on <strong>your own machine, device, or private server</strong> — never a cloud SaaS. Served canonically at <code>https://roshi.truefiling.local/</code> (<code>local_only</code> by default; opt-in Intranet sharing with 100% offline QR pairing &amp; single-label <code>&lt;machine&gt;-roshi-truefiling.local</code> mDNS). Built as a first-class local MCP server, CLI, and studio PWA for <strong>Hermes</strong>, <strong>OpenClaw</strong>, <strong>goose</strong>, <strong>Cline</strong>, <strong>VS Code</strong>, <strong>Antigravity</strong>, <strong>Claude Code</strong>, and <strong>OpenAI Codex</strong>.
   </div>
   <div class="grid">
     <div class="card">
       <h3>Multi-Portal TrueFiling 3.0</h3>
-      <p>Supports <code>tf3.truefiling.com</code> (California Supreme Court &amp; 1st–6th Courts of Appeal, GA Probate, OH), <code>mifile.courts.michigan.gov</code> (MiFILE), and any custom TrueFiling 3.0 URL.</p>
+      <p>Supports <code>tf3.truefiling.com</code> (California Supreme Court &amp; 1st–6th Courts of Appeal, GA Probate, OH), <code>mifile.courts.michigan.gov</code> (MiFILE), and any custom TrueFiling 3.0 URL with silent session hydration and fee guardrails.</p>
       <a href="filing.html">Explore Filing &amp; eService →</a>
     </div>
     <div class="card">
@@ -38,12 +38,12 @@
     </div>
     <div class="card">
       <h3>41 Tools · CLI · Studio PWA</h3>
-      <p>Full stdio MCP server, standalone <code>roshi-truefiling-cli</code>, and multi-column Court-Clerk Sanctuary Studio at <code>https://roshi.truefiling.local/</code>.</p>
+      <p>Full stdio MCP server, standalone <code>roshi-truefiling-cli</code> (with direct <code>/setup</code> auto-launch), and multi-column Court-Clerk Sanctuary Studio at <code>https://roshi.truefiling.local/</code>.</p>
       <a href="tools.html">Browse Tool Catalog →</a>
     </div>
     <div class="card">
-      <h3>Draft-First &amp; CLI-Lockable Safety</h3>
-      <p>Every filing tool defaults to <code>mode="dry_run"</code>, respects Cloudflare Turnstile, encrypts sessions via DPAPI/0600, and supports CLI-locked <code>draft_only_mode</code>.</p>
+      <h3>TWiN's Bridge, Intranet &amp; Safety</h3>
+      <p>Zero-prompt TWiN's Bridge cookie hydration (20s cold-wake, SSE health check, strict no-CDP fallback), LAN <code>/trust</code> CA bootstrap, Cloudflare Turnstile respect, DPAPI/<code>0600</code> vault, and CLI-locked <code>draft_only_mode</code>.</p>
       <a href="security.html">Read Security Model →</a>
     </div>
   </div>
@@ -60,6 +60,7 @@
   </div>
 </main>
 <footer>
+  v0.1.0 · Canonical URL: <code>https://roshi.truefiling.local/</code> ·
   <a href="https://github.com/RIAEvangelist/roshi-truefiling-mcp">GitHub Repository</a> ·
   <a href="https://pypi.org/project/roshi-truefiling-mcp/">PyPI</a> ·
   <a href="https://registry.modelcontextprotocol.io/">Official MCP Registry</a> ·

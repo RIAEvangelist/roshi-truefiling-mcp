@@ -3,7 +3,7 @@
   "name": "io.github.RIAEvangelist/roshi-truefiling-mcp",
   "title": "Roshi's TrueFiling MCP",
   "description": "Multi-portal ImageSoft TrueFiling 3.0 & MiFILE eFiling, Register of Actions, OCR & conformed vault.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "websiteUrl": "https://riaevangelist.github.io/roshi-truefiling-mcp/",
   "repository": {
     "url": "https://github.com/RIAEvangelist/roshi-truefiling-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "pypi",
       "identifier": "roshi-truefiling-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       }

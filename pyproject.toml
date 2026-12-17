@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "roshi-truefiling-mcp"
-version = "0.1.1"
+version = "0.1.2"
 description = "Roshi's TrueFiling MCP — Multi-portal ImageSoft TrueFiling 3.0 (CA Appellate & Supreme Courts, MiFILE, GA, OH) court eFiling, eService, Register of Actions, returned-bundle refiling, clerk rejection monitoring, SHA-256 file-stamped vault, local PDF OCR & calibrated Decisions search MCP server, CLI, and localhost studio dashboard."
 readme = "README.md"
 license = "MIT"

@@ -47,7 +47,7 @@ from .process_identity import apply_current_process_identity
 from .roshi_ecosystem import ecosystem_status, self_heal_registration_async
 from .setup_window import get_desktop_session_info, open_setup_window
 from .vault import DocketVault
-from .watcher import WatchRuleStore, sync_and_evaluate_watches
+from .watcher import WatchRuleStore, delta_probe_filings, sync_and_evaluate_watches
 from .wizard import TrueFilingBundleWizard
 
 mcp = _MCPServer(
@@ -797,15 +797,22 @@ def manage_watch_rules(
     action: str = "list",
     rule_id: str = "",
     name: str = "",
+    account: str = "",
     case_number: str = "",
     statuses: list[str] | None = None,
     notify_agent_board: bool = True,
     notify_speech: bool = True,
     channel_name: str = "announcements",
     enabled: bool = True,
+    cadence: bool | dict[str, Any] = False,
+    auto_star: bool = False,
+    conversation_id: str = "",
+    days_back: int = 180,
+    force_all: bool = False,
+    fetch_details_for_changed: bool = False,
 ) -> dict[str, Any]:
-    """Manage TrueFiling clerk-status watch rules (`list`, `add`, `remove`, `toggle`)."""
-    _, _, _, rule_store, _ = _stores()
+    """Manage TrueFiling clerk-status watch rules (`list`, `add`, `remove`, `delete`, `toggle`, `delta_probe`)."""
+    store, vault, policy_store, rule_store, _ = _stores()
     act = (action or "list").strip().lower()
     if act == "add":
         rule = rule_store.add_rule(
@@ -815,15 +822,34 @@ def manage_watch_rules(
             notify_agent_board=notify_agent_board,
             notify_speech=notify_speech,
             channel_name=channel_name,
+            cadence=cadence,
+            auto_star=auto_star,
+            conversation_id=conversation_id or None,
+            account=account,
         )
-        return {"added": True, "rule": rule.__dict__}
-    if act == "remove":
-        return {"removed": rule_store.remove_rule(rule_id), "rule_id": rule_id}
+        return {"added": True, "rule": rule.to_dict()}
+    if act in ("remove", "delete"):
+        return rule_store.remove_rule_with_meta(rule_id)
     if act == "toggle":
         r = rule_store.toggle_rule(rule_id, enabled)
-        return {"updated": bool(r), "rule": r.__dict__ if r else None}
+        out: dict[str, Any] = {"updated": bool(r), "rule": r.to_dict() if r else None}
+        if not enabled and rule_store.last_auto_unstar is not None:
+            out["auto_unstar"] = rule_store.last_auto_unstar
+        return out
+    if act == "delta_probe":
+        return delta_probe_filings(
+            store=store,
+            vault=vault,
+            policy_store=policy_store,
+            rule_store=rule_store,
+            account=account,
+            case_number=case_number,
+            days_back=days_back,
+            force_all=force_all,
+            fetch_details_for_changed=fetch_details_for_changed,
+        )
     rules = rule_store.list_rules()
-    return {"count": len(rules), "rules": [r.__dict__ for r in rules]}
+    return {"count": len(rules), "rules": [r.to_dict() for r in rules]}
 
 
 @mcp.tool()

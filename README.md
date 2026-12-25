@@ -146,6 +146,22 @@ roshi-truefiling-cli policy set-cap --max-fee 250
 roshi-truefiling-cli policy lock
 ```
 
+## Accessibility & Internationalization (WAI-ARIA 1.2 + 10 Locales)
+
+The documentation site ([`site/app.js`](site/app.js)), local TrueFiling Studio ([`truefiling_mcp/dashboard.py`](truefiling_mcp/dashboard.py)), and Intranet sign-in gate ([`truefiling_mcp/lan_share.py`](truefiling_mcp/lan_share.py)) support standards-based accessibility and localization:
+
+- **WAI-ARIA 1.2 & Keyboard Ergonomics:** Semantic landmarks, skip-to-content navigation, accessible labels/live status announcements, and keyboard focus management.
+- **10 Languages with RTL Support (`Intl.Locale`):** Browser auto-detection and switcher support for `en`, `es`, `fr`, `de`, `pt`, `ar` (RTL `dir="rtl"`), `zh`, `ja`, `hi`, and `vi`.
+
+## The Wizard Nexus & Roshi Ecosystem
+
+**Roshi's TrueFiling MCP** is built by **RIAEvangelist (Roshi)** as part of **The Wizard Nexus (TWiN)** local-first AI & litigation transparency ecosystem:
+
+- **The Wizard Nexus:** [https://thewizardnexus.com/](https://thewizardnexus.com/) · **Technology & Architecture:** [https://thewizardnexus.com/technology.html](https://thewizardnexus.com/technology.html)
+- **Roshi MCP Environment & Storefront:** [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/)
+- **Companion TWiN Platforms:** **Redress** ([https://redress.thewizardnexus.com/](https://redress.thewizardnexus.com/)) · **Sentinel** ([https://sentinel.thewizardnexus.com/](https://sentinel.thewizardnexus.com/)) · **PreCrisis** ([https://precrisis.ai/](https://precrisis.ai/))
+- **Documentation Site:** [https://riaevangelist.github.io/roshi-truefiling-mcp/](https://riaevangelist.github.io/roshi-truefiling-mcp/)
+
 ## License
 
-MIT — built for local-first litigation transparency by RIAEvangelist (Roshi).
+MIT — built for local-first litigation transparency by RIAEvangelist (Roshi). See [LICENSE](LICENSE); commercial storefront & ecosystem information: [https://roshi.thewizardnexus.com/](https://roshi.thewizardnexus.com/).

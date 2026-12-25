@@ -108,13 +108,21 @@ DASHBOARD_HTML = """<!doctype html>
       --right-w: 330px;
     }
     * { box-sizing: border-box; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    .skip-link {
+      position: fixed; inset-inline-start: 14px; top: -60px; z-index: 9999;
+      padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      background: var(--gold); color: #08101c; text-decoration: none;
+    }
+    .skip-link:focus, .skip-link:focus-visible { top: 10px; }
     html, body {
       margin: 0; padding: 0; height: 100%; overflow: hidden;
       font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
       background: radial-gradient(circle at top right, rgba(56,189,248,0.09), transparent 42%), var(--bg);
       color: var(--text);
     }
-    .app-shell { display: flex; flex-direction: column; height: 100vh; width: 100vw; overflow: hidden; }
+    .app-shell { display: flex; flex-direction: column; height: 100vh; width: 100%; max-width: 100%; overflow: hidden; }
     header {
       flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       padding: 10px 16px; background: rgba(14,24,41,0.95); border-bottom: 1px solid var(--border);
@@ -224,6 +232,8 @@ DASHBOARD_HTML = """<!doctype html>
     @media (max-width: 980px) {
       html, body { overflow: auto; }
       .app-shell { height: auto; overflow: visible; }
+      header { flex-wrap: wrap; }
+      .brand p { white-space: normal; }
       .studio-grid { flex-direction: column; overflow: visible; }
       #leftRail, #rightRail { width: 100% !important; height: auto; border: none; border-bottom: 1px solid var(--border); }
       .splitter { display: none; }
@@ -232,6 +242,7 @@ DASHBOARD_HTML = """<!doctype html>
   </style>
 </head>
 <body>
+<a class="skip-link" href="#workspace">Skip to main workspace</a>
 <div class="app-shell" id="appShell">
   <header>
     <div class="brand">
@@ -255,16 +266,16 @@ DASHBOARD_HTML = """<!doctype html>
 
   <div class="studio-grid">
     <aside class="rail" id="leftRail">
-      <div>
+      <nav aria-label="Primary Workspace Views">
         <div class="section-title">Workspace Views</div>
-        <button class="nav-btn active" data-tab="filings"><span>Filings &amp; Bundles</span><span class="pill" id="cntFilings">0</span></button>
+        <button class="nav-btn active" data-tab="filings" aria-current="page"><span>Filings &amp; Bundles</span><span class="pill" id="cntFilings">0</span></button>
         <button class="nav-btn" data-tab="returned"><span>Returned Bundles</span><span class="pill danger" id="cntReturned">0</span></button>
         <button class="nav-btn" data-tab="roa"><span>Register of Actions</span><span class="pill" id="cntRoa">0</span></button>
         <button class="nav-btn" data-tab="cases"><span>Cases &amp; Connections</span><span class="pill" id="cntCases">0</span></button>
         <button class="nav-btn" data-tab="ocr"><span>OCR &amp; Decisions Search</span><span class="pill" id="cntPages">0</span></button>
         <button class="nav-btn" data-tab="hosting"><span>Hosting &amp; Policy</span><span class="pill">Safe</span></button>
         <button class="nav-btn" data-tab="connect"><span>Connect AI Hosts</span><span class="pill">MCP</span></button>
-      </div>
+      </nav>
       <div>
         <div class="section-title">Configured Accounts</div>
         <div id="accountsList" style="font-size:12px;color:var(--muted);">Loading…</div>
@@ -281,7 +292,7 @@ DASHBOARD_HTML = """<!doctype html>
 
     <div class="splitter" id="leftSplitter" title="Drag to resize · Double-click to reset"></div>
 
-    <main class="workspace" id="workspace">
+    <main class="workspace" id="workspace" tabindex="-1">
       <div class="stats-grid">
         <div class="stat-card"><div class="lbl">Synced Filings</div><div class="val" id="stFilings">0</div></div>
         <div class="stat-card urgent"><div class="lbl">Returned / Urgent</div><div class="val" id="stUrgent">0</div></div>
@@ -401,9 +412,9 @@ DASHBOARD_HTML = """<!doctype html>
   </div>
 </div>
 
-<div class="modal-backdrop hidden" id="installModal">
+<div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
   <div class="modal-card">
-    <h2 style="margin:0 0 8px;color:var(--gold);font-size:17px;">Install Roshi's TrueFiling as a Local Desktop App</h2>
+    <h2 id="installModalTitle" style="margin:0 0 8px;color:var(--gold);font-size:17px;">Install Roshi's TrueFiling as a Local Desktop App</h2>
     <p style="font-size:13px;color:var(--muted);line-height:1.5;">
       Launch <strong>https://roshi.truefiling.local/</strong> in a clean chromeless desktop window with auto-waking Start Menu &amp; Desktop shortcuts.
     </p>
@@ -436,11 +447,13 @@ const leftSplitter = document.getElementById('leftSplitter');
 const rightSplitter = document.getElementById('rightSplitter');
 const shell = document.getElementById('appShell');
 
+function safeGetStorage(k) { try { return window.localStorage.getItem(k); } catch (_) { return null; } }
+function safeSetStorage(k, v) { try { window.localStorage.setItem(k, v); } catch (_) {} }
 function applySavedLayout() {
-  const lw = localStorage.getItem('tf_left_w'); if (lw) rootStyle.setProperty('--left-w', lw + 'px');
-  const rw = localStorage.getItem('tf_right_w'); if (rw) rootStyle.setProperty('--right-w', rw + 'px');
-  if (localStorage.getItem('tf_left_collapsed') === '1') { leftRail.classList.add('collapsed'); leftSplitter.classList.add('hidden'); }
-  if (localStorage.getItem('tf_right_collapsed') === '1') { rightRail.classList.add('collapsed'); rightSplitter.classList.add('hidden'); }
+  const lw = safeGetStorage('tf_left_w'); if (lw) rootStyle.setProperty('--left-w', lw + 'px');
+  const rw = safeGetStorage('tf_right_w'); if (rw) rootStyle.setProperty('--right-w', rw + 'px');
+  if (safeGetStorage('tf_left_collapsed') === '1') { leftRail.classList.add('collapsed'); leftSplitter.classList.add('hidden'); }
+  if (safeGetStorage('tf_right_collapsed') === '1') { rightRail.classList.add('collapsed'); rightSplitter.classList.add('hidden'); }
 }
 applySavedLayout();
 
@@ -449,14 +462,14 @@ function wireSplitter(el, side, defW, minW, maxW) {
   el.addEventListener('mousedown', (e) => { dragging = true; el.classList.add('dragging'); e.preventDefault(); });
   el.addEventListener('dblclick', () => {
     rootStyle.setProperty(side === 'left' ? '--left-w' : '--right-w', defW + 'px');
-    localStorage.setItem(side === 'left' ? 'tf_left_w' : 'tf_right_w', String(defW));
+    safeSetStorage(side === 'left' ? 'tf_left_w' : 'tf_right_w', String(defW));
   });
   window.addEventListener('mousemove', (e) => {
     if (!dragging) return;
     let w = side === 'left' ? e.clientX : (window.innerWidth - e.clientX);
     w = Math.max(minW, Math.min(maxW, Math.round(w)));
     rootStyle.setProperty(side === 'left' ? '--left-w' : '--right-w', w + 'px');
-    localStorage.setItem(side === 'left' ? 'tf_left_w' : 'tf_right_w', String(w));
+    safeSetStorage(side === 'left' ? 'tf_left_w' : 'tf_right_w', String(w));
   });
   window.addEventListener('mouseup', () => { dragging = false; el.classList.remove('dragging'); });
 }
@@ -467,13 +480,13 @@ document.getElementById('btnLeftToggle').onclick = () => {
   shell.classList.remove('theater');
   const c = leftRail.classList.toggle('collapsed');
   leftSplitter.classList.toggle('hidden', c);
-  localStorage.setItem('tf_left_collapsed', c ? '1' : '0');
+  safeSetStorage('tf_left_collapsed', c ? '1' : '0');
 };
 document.getElementById('btnRightToggle').onclick = () => {
   shell.classList.remove('theater');
   const c = rightRail.classList.toggle('collapsed');
   rightSplitter.classList.toggle('hidden', c);
-  localStorage.setItem('tf_right_collapsed', c ? '1' : '0');
+  safeSetStorage('tf_right_collapsed', c ? '1' : '0');
 };
 function toggleTheater() {
   const on = shell.classList.toggle('theater');
@@ -688,6 +701,16 @@ document.getElementById('btnConfirmInstall').onclick = async () => {
   document.getElementById('btnInstallApp').classList.add('hidden');
 };
 
+function syncDashboardDocumentLocale() {
+  try {
+    const raw = (Array.isArray(navigator.languages) && navigator.languages[0]) || navigator.language || 'en';
+    const base = (typeof Intl !== 'undefined' && Intl.Locale) ? new Intl.Locale(raw).language : String(raw).split('-')[0];
+    const clean = (base || 'en').toLowerCase();
+    document.documentElement.lang = clean;
+    document.documentElement.dir = clean === 'ar' || clean === 'he' ? 'rtl' : 'ltr';
+  } catch (_) {}
+}
+syncDashboardDocumentLocale();
 loadState();
 </script>
 </body>
@@ -704,7 +727,15 @@ SETUP_HTML = """<!doctype html>
   <style>
     :root { --bg:#08101c; --panel:#0e1829; --panel-2:#122036; --gold:#d4a853; --cyan:#38bdf8; --text:#e8eef7; --muted:#94a3b8; --ok:#34d399; }
     * { box-sizing:border-box; }
+    :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+    .skip-link {
+      position: fixed; inset-inline-start: 14px; top: -60px; z-index: 9999;
+      padding: 8px 14px; border-radius: 9px; font-size: 12px; font-weight: 700;
+      background: var(--gold); color: #08101c; text-decoration: none;
+    }
+    .skip-link:focus, .skip-link:focus-visible { top: 10px; }
     body { margin:0; font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); padding:24px; }
+    @media (max-width: 640px) { body { padding: 14px; } .grid2 { grid-template-columns: 1fr; } }
     .wrap { max-width:860px; margin:0 auto; }
     .card { background:var(--panel); border:1px solid rgba(212,168,83,0.25); border-radius:14px; padding:20px; margin-bottom:16px; }
     h1 { margin:0 0 6px; color:var(--gold); font-size:20px; }
@@ -725,7 +756,8 @@ SETUP_HTML = """<!doctype html>
   </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip-link" href="#main-content">Skip to account setup</a>
+<main class="wrap" id="main-content" tabindex="-1">
   <div class="card">
     <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
       <img src="/assets/logo.png" width="44" height="44" alt="" />
@@ -737,11 +769,11 @@ SETUP_HTML = """<!doctype html>
 
     <strong style="font-size:12px;color:var(--gold);">1. Choose Your Browser (Live Profile Recommended)</strong>
     <fieldset class="browser-grid" id="browserCards"></fieldset>
-    <div id="browserCallout" class="hint">Detecting installed browsers…</div>
+    <div id="browserCallout" class="hint" role="status" aria-live="polite">Detecting installed browsers…</div>
 
     <div class="grid2">
-      <div><label style="font-size:11px;color:var(--muted);">Account Alias</label><input id="inpAlias" value="default" /></div>
-      <div><label style="font-size:11px;color:var(--muted);">TrueFiling Portal</label>
+      <div><label for="inpAlias" style="font-size:11px;color:var(--muted);">Account Alias</label><input id="inpAlias" value="default" /></div>
+      <div><label for="inpPortal" style="font-size:11px;color:var(--muted);">TrueFiling Portal</label>
         <select id="inpPortal">
           <option value="truefiling">TrueFiling 3.0 (CA Appellate/Supreme, GA, OH — tf3.truefiling.com)</option>
           <option value="california">California Courts of Appeal &amp; Supreme Court (tf3.truefiling.com)</option>
@@ -758,9 +790,9 @@ SETUP_HTML = """<!doctype html>
       <button id="btnConnectDedicated">Use Dedicated Isolated Profile</button>
       <a href="/" style="margin-left:auto;color:var(--cyan);align-self:center;font-size:13px;">← Back to Sanctuary Studio</a>
     </div>
-    <pre id="setupOut" style="background:#060d18;padding:10px;border-radius:8px;font-size:11px;margin-top:12px;display:none;"></pre>
+    <pre id="setupOut" role="status" aria-live="polite" style="background:#060d18;padding:10px;border-radius:8px;font-size:11px;margin-top:12px;display:none;"></pre>
   </div>
-</div>
+</main>
 <script>
 let browsersData = null;
 let selectedId = 'chrome';
@@ -833,6 +865,16 @@ async function doConnect(mode) {
 }
 document.getElementById('btnConnectLive').onclick = () => doConnect('live');
 document.getElementById('btnConnectDedicated').onclick = () => doConnect('dedicated');
+function syncSetupDocumentLocale() {
+  try {
+    const raw = (Array.isArray(navigator.languages) && navigator.languages[0]) || navigator.language || 'en';
+    const base = (typeof Intl !== 'undefined' && Intl.Locale) ? new Intl.Locale(raw).language : String(raw).split('-')[0];
+    const clean = (base || 'en').toLowerCase();
+    document.documentElement.lang = clean;
+    document.documentElement.dir = clean === 'ar' || clean === 'he' ? 'rtl' : 'ltr';
+  } catch (_) {}
+}
+syncSetupDocumentLocale();
 </script>
 </body>
 </html>
